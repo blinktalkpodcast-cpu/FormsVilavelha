@@ -1,0 +1,4 @@
+window.BLINK_CONFIG = {
+  SUPABASE_URL: 'https://ebheipkzpnakmzikrels.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViaGVpcGt6cG5ha216aWtyZWxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyODMzMjcsImV4cCI6MjA5MTg1OTMyN30.h50Nz94MwoQur8bPJBLcqaQdNQS7CJ6W8p4DcHKLxQY'
+};

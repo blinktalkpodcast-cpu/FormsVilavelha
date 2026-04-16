@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Candidatos | Blink Logística</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="relative overflow-x-hidden">
+  <div class="bg-orb w-[26rem] h-[26rem] bg-orange-500 top-[-120px] right-[-90px]"></div>
+  <div class="bg-orb w-[22rem] h-[22rem] bg-sky-400 bottom-[-90px] left-[-90px]"></div>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-5 py-8 md:py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 fade-up">
+      <div class="flex items-center gap-4">
+        <div class="bg-white/95 rounded-2xl p-2 shadow-2xl">
+          <img src="./assets/blink-logo.png" alt="Logo Blink" class="h-16 md:h-20 w-auto object-contain rounded-lg" />
+        </div>
+        <div>
+          <p class="uppercase tracking-[0.24em] text-xs md:text-sm text-white/60">Dashboard premium</p>
+          <h1 class="text-3xl md:text-4xl font-black">Painel de candidatos</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./landing.html" class="btn-secondary">Abrir landing page</a>
+        <button id="logoutBtn" class="btn-primary hidden">Sair</button>
+      </div>
+    </div>
+
+    <section id="authSection" class="mt-8 grid lg:grid-cols-[0.92fr_1.08fr] gap-6 items-stretch">
+      <div class="card-glass rounded-[30px] p-6 md:p-8 fade-up delay-1">
+        <span class="badge-pill">🔐 Área restrita</span>
+        <h2 class="text-3xl font-black mt-5 leading-tight">Acesse o dashboard administrativo da Blink</h2>
+        <p class="text-white/80 mt-4 max-w-xl">Entre com seu e-mail e senha do Supabase Auth para visualizar leads, filtrar candidatos e atualizar status de contratação.</p>
+
+        <div class="grid grid-cols-2 gap-3 mt-6">
+          <div class="dashboard-chip">
+            <div class="text-white/60 text-sm">Visualização</div>
+            <div class="font-bold mt-1">Tempo real</div>
+          </div>
+          <div class="dashboard-chip">
+            <div class="text-white/60 text-sm">Ação</div>
+            <div class="font-bold mt-1">Atualização de status</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-glass rounded-[30px] p-5 md:p-7 fade-up delay-2">
+        <div class="rounded-[26px] bg-white text-slate-900 p-5 md:p-6 shadow-2xl">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-slate-500">Login administrativo</p>
+          <h3 class="text-2xl md:text-3xl font-black mt-2">Entre para gerenciar candidatos</h3>
+          <form id="loginForm" class="space-y-4 mt-6">
+            <div>
+              <label class="block text-sm font-semibold mb-2">E-mail</label>
+              <input id="email" type="email" class="input-blink" placeholder="admin@blink.com" required />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Senha</label>
+              <input id="password" type="password" class="input-blink" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn-primary w-full">Entrar no painel</button>
+            <div id="authFeedback" class="hidden rounded-2xl px-4 py-3 text-sm font-semibold"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardSection" class="hidden mt-8 space-y-6">
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 fade-up delay-1">
+        <div class="card-glass rounded-[24px] p-5">
+          <div class="text-white/60 text-sm">Total de candidatos</div>
+          <div id="totalCount" class="text-3xl font-black mt-2">0</div>
+        </div>
+        <div class="card-glass rounded-[24px] p-5">
+          <div class="text-white/60 text-sm">Disponibilidade imediata</div>
+          <div id="immediateCount" class="text-3xl font-black mt-2">0</div>
+        </div>
+        <div class="card-glass rounded-[24px] p-5">
+          <div class="text-white/60 text-sm">Em análise</div>
+          <div id="analysisCount" class="text-3xl font-black mt-2">0</div>
+        </div>
+        <div class="card-glass rounded-[24px] p-5">
+          <div class="text-white/60 text-sm">Pré-aprovados</div>
+          <div id="approvedCount" class="text-3xl font-black mt-2">0</div>
+        </div>
+      </div>
+
+      <div class="card-glass rounded-[28px] p-5 md:p-6 fade-up delay-2">
+        <div class="grid lg:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-white">Buscar por nome ou contato</label>
+            <input id="searchInput" class="input-blink" type="text" placeholder="Ex: Arthur ou 27 99999-9999" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-white">Filtrar por cidade</label>
+            <select id="cityFilter" class="select-blink">
+              <option value="">Todas as cidades</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-white">Disponibilidade</label>
+            <select id="availabilityFilter" class="select-blink">
+              <option value="">Todas</option>
+              <option value="Sim">Imediata</option>
+              <option value="Não">Não imediata</option>
+            </select>
+          </div>
+          <button id="refreshBtn" class="btn-primary">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="table-shell fade-up delay-3">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Contato</th>
+              <th>Cidade</th>
+              <th>Imediata</th>
+              <th>Status</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="candidateTableBody">
+            <tr>
+              <td colspan="7" class="text-white/75">Carregando candidatos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/painel.js"></script>
+</body>
+</html>
